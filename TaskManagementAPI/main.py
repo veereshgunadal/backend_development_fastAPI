@@ -1,13 +1,18 @@
-from fastpi import FastAPI
+from fastapi import FastAPI
 
-from routers import user
-from routers import task
+from routers.user import user
+from routers.task import task
+
+import models
+from database import engine
 
 
 app = FastAPI()
 
-app.include(user, prefix = "/users")
-app.include(task, prefix = "/tasks")
+app.include_router(user, prefix = "/users")
+app.include_router(task, prefix = "/tasks")
+
+models.Base.metadata.create_all(bind = engine)
 
 @app.get("/")
 def root():

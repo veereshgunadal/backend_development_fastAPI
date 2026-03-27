@@ -2,13 +2,15 @@ from sqlalchemy import Integer, String, Column
 from database import Base
 
 class UserTable(Base):
+    __tablename__ = "users"
     id = Column(Integer, primary_key = True, nullable = False)
     username = Column(String, nullable = False)
     email = Column(String, nullable = False)
     password = Column(String)
 
 class TaskTable(Base):
-    id = Column(Integer, primary_key = True, nullable = false)
+    __tablename__ = "tasks"
+    id = Column(Integer, primary_key = True, nullable = False)
     name = Column(String, nullable = False)
     description = Column(String, nullable = False)
     status = Column(String, nullable = False)

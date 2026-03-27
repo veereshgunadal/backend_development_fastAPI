@@ -19,3 +19,10 @@ class TaskPostSchema(BaseModel):
     status : str
     priority : str
     userid : int
+
+class TaskPatchSchema(BaseModel):
+    name : Optional[str] = None
+    description : Optional[str] = None
+    status : Optional[str] = None
+    priority : Optional[str] = None
+    userid : Optional[int] = None
